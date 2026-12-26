@@ -1,0 +1,94 @@
+.TH CLOC 1 "December 2026" "cloc 1.0.0" "User Commands"
+.SH NAME
+cloc \- count physical blank lines, comment lines, and lines of source code
+.SH SYNOPSIS
+.B cloc
+[\fIOPTIONS\fR] \fIFILE_OR_DIRECTORY\fR ...
+.br
+.B cloc
+\fB\-\-diff\fR [\fIOPTIONS\fR] \fISOURCE_A\fR \fISOURCE_B\fR
+.br
+.B cloc
+\fB\-\-sum\-reports\fR [\fIOPTIONS\fR] \fIREPORT_1.json\fR [\fIREPORT_2.json\fR ...]
+.br
+.B cloc
+\fB\-\-stdin\-name\fR=\fIFILENAME\fR [\fIOPTIONS\fR]
+.SH DESCRIPTION
+.B cloc
+is a cross-platform source code line counting utility written in the
+Jai programming language.
+It traverses files and directory hierarchies, classifies source files
+by filename, extension, or interpreter shebang, eliminates duplicate files
+by 64-bit FNV-1a content digest, and counts physical blank lines, comment
+lines, and lines of source code across more than 75 programming and markup
+languages.
+.SH OUTPUT OPTIONS
+.TP
+\fB\-\-by\-file\fR
+Report line counts for each individual source file. Also supported with \fB\-\-diff\fR.
+.TP
+\fB\-\-by\-file\-by\-lang\fR
+Report both per-language and per-file summary tables.
+.TP
+\fB\-\-by\-percent\fR=\fI<c|cm|cb|cmb>\fR
+Include a percentage column computed from code (\fBc\fR), code+comments (\fBcm\fR),
+code+blank (\fBcb\fR), or all lines (\fBcmb\fR).
+.TP
+\fB\-\-sort\-by\fR=\fI<criterion>\fR
+Sort language summaries by \fBcode\fR, \fBfiles\fR, \fBblank\fR, \fBcomment\fR, or \fBname\fR.
+.TP
+\fB\-\-json\fR, \fB\-\-csv\fR, \fB\-\-xml\fR, \fB\-\-md\fR, \fB\-\-yaml\fR, \fB\-\-sql\fR
+Select the structured output report format.
+.TP
+\fB\-\-out\fR=\fIFILE\fR, \fB\-\-report\-file\fR=\fIFILE\fR
+Write report output to \fIFILE\fR instead of standard output.
+.TP
+\fB\-\-ignored\fR=\fIFILE\fR
+Record skipped files and skip reasons to \fIFILE\fR.
+.TP
+\fB\-q\fR, \fB\-\-quiet\fR
+Suppress informational banners and timing headers.
+.SH SELECTION, VCS, AND COMPARISON OPTIONS
+.TP
+\fB\-\-diff\fR
+Compute per-language or per-file line differences (same, modified, added, removed)
+between two files or directories.
+.TP
+\fB\-\-sum\-reports\fR
+Aggregate two or more previously generated JSON report files into a single summary.
+.TP
+\fB\-\-stdin\-name\fR=\fIFILENAME\fR
+Read source code from standard input and classify it using \fIFILENAME\fR.
+.TP
+\fB\-\-vcs\fR=\fBgit\fR
+Enumerate tracked files via Git.
+.TP
+\fB\-\-respect\-gitignore\fR
+Evaluate \fI.gitignore\fR rules during directory traversal.
+.TP
+\fB\-\-processes\fR=\fIN\fR
+Configure worker thread count (0 for automatic detection, 1 for single-threaded).
+.TP
+\fB\-\-match\-f\fR=\fIPATTERN\fR, \fB\-\-not\-match\-f\fR=\fIPATTERN\fR
+Include or exclude files matching a wildcard or substring pattern.
+.TP
+\fB\-\-match\-d\fR=\fIPATTERN\fR, \fB\-\-not\-match\-d\fR=\fIPATTERN\fR
+Include or exclude directories matching a wildcard or substring pattern.
+.TP
+\fB\-\-exclude\-dir\fR=\fILIST\fR, \fB\-\-exclude\-ext\fR=\fILIST\fR, \fB\-\-include\-ext\fR=\fILIST\fR
+Filter traversal by comma-separated directory names or file extensions.
+.TP
+\fB\-\-exclude\-lang\fR=\fILIST\fR, \fB\-\-include\-lang\fR=\fILIST\fR, \fB\-\-force\-lang\fR=\fILANG[,EXT]\fR
+Filter or override language classification.
+.TP
+\fB\-\-read\-lang\-def\fR=\fIFILE\fR, \fB\-\-write\-lang\-def\fR=\fIFILE\fR
+Load additional language specifications from \fIFILE\fR or export current specifications.
+.TP
+\fB\-\-max\-file\-size\fR=\fIMB\fR
+Skip files exceeding \fIMB\fR megabytes (default: 100).
+.TP
+\fB\-\-skip\-uniqueness\fR
+Disable duplicate content elimination.
+.TP
+\fB\-\-follow\-links\fR
+Follow symbolic links during directory traversal.

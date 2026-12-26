@@ -1,0 +1,52 @@
+name: Cross-Platform Build and Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build_and_verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, macos-latest, windows-latest ]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Jai compiler availability
+        shell: bash
+        run: |
+          if ! command -v jai >/dev/null 2>&1; then
+            echo "Jai compiler must be provided on PATH by the runner environment."
+            exit 1
+          fi
+
+      - name: Build release package and manifest
+        shell: bash
+        run: jai build.jai - -package
+
+      - name: Build and execute verification suite
+        shell: bash
+        run: |
+          jai build.jai - -verification
+          ./output/verification_suite
+
+      - name: Build and execute benchmark determinism harness
+        shell: bash
+        run: |
+          jai build.jai - -benchmark -release
+          ./output/benchmark_harness
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloc-${{ matrix.os }}
+          path: |
+            output/cloc*
+            output/release_manifest.txt
+            documentation/cloc.1

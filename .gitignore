@@ -1,0 +1,12 @@
+# Build outputs and compiler intermediates
+output/
+.build/
+*.exe
+*.pdb
+*.ilk
+*.obj
+*.o
+*.out
+
+# Local specification notes
+agent.txt
